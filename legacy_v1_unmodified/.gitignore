@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+models/*/*.pth
+outputs/*.png
+outputs/figures/*.png
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/

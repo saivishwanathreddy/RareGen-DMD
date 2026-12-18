@@ -1,0 +1,37 @@
+# Core data handling
+pandas
+numpy
+
+# Machine learning / preprocessing
+scikit-learn
+scipy
+
+# Deep learning
+torch
+torchvision
+
+# Config file parsing
+pyyaml
+
+# Saving/loading preprocessing objects (scalers, encoders)
+joblib
+
+# Dummy image generation / image loading
+Pillow
+
+# Reading .xlsx files (needed by src/real_data_analysis/yamamoto_cardiac.py
+# and by the raw Yamamoto data source generally)
+openpyxl
+
+# Plotting
+matplotlib
+seaborn
+
+# Web app
+streamlit
+
+# Notebooks
+jupyter
+
+# Testing
+pytest

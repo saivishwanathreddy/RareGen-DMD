@@ -1,0 +1,139 @@
+# RareGen-DMD v2 -- FROZEN PROTOCOL  (version 1.0)
+# Written BEFORE any model code is adapted or any generator is trained.
+# Any change after the freeze must be a new protocol version with a written reason; results from different
+# protocol versions must never be mixed. SHA-256 of this file is recorded in protocol/FREEZE_MANIFEST.json.
+protocol_version: "1.0"
+project_scope: "synthetic genotype-phenotype record generation (tabular clinical + genetic DMD records)"
+terminology_rules:
+  - "Do not call the system 'multimodal' in the current scope. Multimodal fusion is a future extension requiring genuinely separate clinical, genetic and imaging modalities."
+  - "Simulated development images are never MRI. Images are out of scope."
+  - "ClinVar / LOVD / gnomAD are variant-level references, never patient cohorts."
+  - "No 'privacy-preserving' claim without a privacy evaluation that supports it."
+
+seeds:
+  fold_repeat_seeds: [11, 22, 33, 44, 55]     # repeat r uses element r
+  generator_seeds: [101, 202, 303]            # each split is run with all three
+  evaluator_seed: 7                           # predictors used in TSTR / MIA
+  bootstrap_seed: 2026
+  validation_split_seed_offset: 1000          # val split seed = repeat_seed + offset + fold_index
+
+datasets:
+  D1:
+    role: primary
+    file: data/cleaned/dryad_total_records.csv
+    id_column: record_uid
+    group_column: null            # NO patient id exists; each row is its own group. Repeated patients cannot be excluded (documented limitation).
+    n_rows: 969
+    genetic_columns: {numeric: [exon], categorical: [mutation_type]}
+    clinical_columns:
+      numeric: [age_years, sbp, dbp, hr, lvdd, lvds, lad, ivst, lvpwt, aod, ef, peak_e, peak_a, tmfdt, ivc, ck, aldolase, bnp]
+    derived_not_generated: {fs: "(lvdd - lvds) / lvdd * 100", e_a_ratio: "peak_e / peak_a"}
+    missing_indicator_columns: [sbp, dbp, hr, ef, peak_e, peak_a, tmfdt, ivc, ck, aldolase, bnp]
+    log1p_columns: [ck, aldolase, bnp]
+    integer_columns: [age_years, exon, sbp, dbp, tmfdt]
+    folds: {n_splits: 5, n_repeats: 3, val_fraction: 0.10, stratify: "mutation_type + age_band(<=10, 11-15, >=16)", val_stratify: "mutation_type"}
+  D2:
+    role: exploratory
+    file: data/cleaned/dryad_systolic_records.csv
+    id_column: record_uid
+    group_column: null
+    n_rows: 162
+    genetic_columns: {numeric: [exon], categorical: [mutation_type]}
+    clinical_columns: {numeric: [age_years, sbp, dbp, hr, ck, aldolase, bnp]}
+    outcome_columns: {categorical: [event]}
+    excluded_columns: "lvdd lvds fs lad ivst lvpwt aod ef peak_e peak_a e_a_ratio tmfdt ivc (echo dimensions define/leak the event) and derived_dp*_flag (deterministic function of exon)"
+    missing_indicator_columns: [sbp, dbp, hr, ck, aldolase, bnp]
+    log1p_columns: [ck, aldolase, bnp]
+    integer_columns: [age_years, exon, sbp, dbp, hr, ck]
+    folds: {n_splits: 5, n_repeats: 5, val_fraction: 0.10, stratify: "event + type_group(deletion, nonsense, other)", val_stratify: "event"}
+  D3:
+    role: supplementary
+    file: data/cleaned/under2_records.csv
+    id_column: internal_id
+    group_column: patient_group   # colliding raw Patient No share a group -> never split across train/val/test
+    n_rows: 217                   # ALL raw records kept
+    genetic_columns: {categorical: [mutation_class]}
+    clinical_columns: {numeric: [age_dx_months, ck_u_l, walking_age_months], categorical: [calf_hypertrophy, language, dx_method]}
+    excluded_columns: "carrier_mother (60.8% missing), nonsense_frameshift (92.2%), steroid fields (68.2%): structurally sparse; columns dropped, no rows dropped. Raw dates and Patient No never used."
+    missing_indicator_columns: [ck_u_l, walking_age_months]
+    log1p_columns: [ck_u_l]
+    integer_columns: [age_dx_months, ck_u_l, walking_age_months]
+    folds: {n_splits: 5, n_repeats: 5, val_fraction: 0.10, stratify: "mutation_class (blank = own level), group-aware", val_stratify: "mutation_class, group-aware"}
+
+preprocessing:   # every rule that learns a parameter is fit on the TRAIN role only
+  common_layer:
+    - "select frozen columns; drop derived columns before training"
+    - "numeric: log1p for listed columns, then median imputation (train median) + missing-indicator columns, then StandardScaler (train only)"
+    - "categorical: one-hot with levels learned from train only; a blank level is its own level; unseen levels -> all zeros"
+    - "each generator's INTERNAL transformers (e.g. CTGAN mode-specific normalisation) are part of the model and are also fit on train only"
+  decoding:
+    - "inverse scaling / inverse log1p (expm1)"
+    - "round columns listed under integer_columns"
+    - "clip each numeric column to [train min, train max]; exon additionally to [1, 79]; the clipped fraction is REPORTED per model"
+    - "values are set to NaN wherever the generated missing indicator is 1 (no imputed value is ever reported as observed)"
+    - "derived columns recomputed only when their inputs are non-missing; recomputed on BOTH real and synthetic sides for evaluation"
+  synthetic_sample_size: "n_train of the split (same for every model)"
+  validation_use: "early stopping / checkpoint selection only; no retraining on train+val; no hyper-parameter search (fixed a-priori settings)"
+
+targets:   # TSTR targets; predictors/feature sets fixed a priori; incomplete-target rows excluded on BOTH real and synthetic sides
+  primary:
+    id: T1_log_ck
+    dataset: D1
+    definition: "y = ln(ck), rows with ck observed"
+    features: [age_years, exon, mutation_type]
+    task: regression
+    metrics: [r2, mae, rmse]
+  secondary:
+    - {id: T2a_ef, dataset: D1, definition: "y = ef (%), rows with ef observed", features: [age_years, exon, mutation_type], task: regression, metrics: [r2, mae, rmse]}
+    - {id: T2b_ef_labs, dataset: D1, definition: "y = ef (%)", features: [age_years, exon, mutation_type, ck, aldolase, bnp], task: regression, metrics: [r2, mae, rmse]}
+  exploratory:
+    - {id: T3a_systolic_event, dataset: D2, definition: "y = event (1 = systolic dysfunction)", features: [age_years, exon, mutation_type], task: classification, metrics: [roc_auc, balanced_accuracy]}
+    - {id: T3b_systolic_event_labs, dataset: D2, definition: "y = event", features: [age_years, exon, mutation_type, ck, aldolase, bnp, hr, sbp, dbp], task: classification, metrics: [roc_auc, balanced_accuracy]}
+  supplementary:
+    - {id: T4a_language_abnormal, dataset: D3, definition: "y = 1 if language == abnormal", features: [age_dx_months, ck_u_l, mutation_class], task: classification, metrics: [roc_auc, balanced_accuracy], note: "marginal real-on-real signal (AUC ~0.65); interpret with caution"}
+    - {id: T4b_calf_hypertrophy, dataset: D3, definition: "y = calf_hypertrophy", features: [age_dx_months, ck_u_l, mutation_class], task: classification, metrics: [roc_auc, balanced_accuracy], note: "marginal (logreg AUC ~0.62, RF fails); interpret with caution"}
+  excluded_after_feasibility:
+    - {id: walking_age_months, dataset: D3, reason: "fails pre-specified feasibility rule (R2 < baseline)"}
+    - {id: dilation_event, dataset: D2, reason: "9 events only"}
+  never_use_as_predictor_of_systolic_event: [lvdd, lvds, fs, ef]
+  tstr_predictors: {regression: ["ridge(alpha=1)", "random_forest(n=200, min_samples_leaf=3)"], classification: ["logistic(C=1)", "random_forest(n=300, min_samples_leaf=3)"], preprocessing: "median impute + standardise + one-hot, fit on the training data of the predictor itself"}
+  reference_rows: ["TRTR (train on real train fold)", "trivial baseline (mean / prior)", "TSTR (train on synthetic, test on the untouched real TEST fold)"]
+
+models:
+  stages: [S1_autoencoder, S2_vae, S3_clinical_genetic_fusion, S4_latent_diffusion, S5_fusion_latent_diffusion]
+  baselines: [GaussianCopula, CTGAN, TVAE, TabDDPM]
+  lightweight_budget_rtx3050:
+    hidden_dim_max: 128
+    latent_dim: 16
+    max_parameters: 500000
+    batch_size: 64
+    max_epochs: 300
+    early_stopping_patience: 30
+    optimizer: "AdamW lr=1e-3 weight_decay=1e-5"
+    diffusion: {timesteps: 200, denoiser: "MLP 3 x 128 with sinusoidal time embedding"}
+    mixed_precision: false
+  baseline_hyperparameters: "library defaults except epochs (<=300) and widths lightened to the same budget; exact values are written to the run manifest at run time; no per-model tuning"
+  failure_policy: "a dependency that cannot run is reported as NOT RUN; it is never replaced by a stub"
+
+evaluation:
+  fidelity: [ks_statistic_per_numeric_column, wasserstein_per_numeric_column_on_standardised_scale, categorical_total_variation, correlation_matrix_frobenius_difference, clipped_fraction]
+  fidelity_missing_rule: "computed on observed entries only; missingness rate per column compared separately"
+  privacy:
+    dcr: "distance to closest TRAIN record (standardised numeric + Hamming on categoricals); reference = distance of held-out TEST rows to the same train set"
+    copy_rates: {exact: "distance < 1e-6", near: "distance < 5th percentile of leave-one-out train-to-train nearest-neighbour distance"}
+    membership_inference: "distance-based attack, members = train rows, non-members = test rows, ROC-AUC (0.5 = no leakage); reported with CI; low power at these sample sizes"
+    claim_rule: "'privacy-preserving' is never claimed; only measured outcomes are reported"
+  genetic_consistency:
+    - "mutation_type / mutation_class within the allowed levels"
+    - "exon integer within [1, 79]"
+    - "fraction of generated (mutation_type, exon) pairs never seen in the train fold (diagnostic, not an error)"
+    - "physiologic bounds: sbp > dbp, values inside train range (clipped fraction)"
+    - "type distribution vs ClinVar single-gene reference, descriptive only (no pass/fail; ascertainment differs)"
+    - "NOT TESTABLE: reading-frame rule (no start/end exon in the data)"
+  seeds_and_units: "unit of analysis = split (generator seeds averaged within split); report mean, SD, n_splits, seeds"
+  statistics:
+    paired_test: "Nadeau-Bengio corrected resampled t-test on per-split paired differences, two-sided"
+    multiplicity: "Holm within each metric family"
+    effect_sizes: ["Cohen dz", "Cliff delta"]
+    intervals: "percentile bootstrap over splits, 10000 resamples, 95%"
+    claim_rule: "no superiority claim without a corrected significant paired difference AND a non-trivial effect size"

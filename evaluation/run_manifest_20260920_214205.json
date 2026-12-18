@@ -1,0 +1,58 @@
+{
+  "utc": "2026-09-20T16:12:04+00:00",
+  "protocol_version": "1.0",
+  "protocol_sha256": "cd56c64b372a1f67d10801bd64ca5b77e96e85514110dbf19bea1f71eef7d9f2",
+  "code_sha256": "0c3a62ed9f37247fb42d2bb2b2c1a779928e7d504eacf5d9b8ba7afc07f30054",
+  "device": "cuda",
+  "budget": {
+    "hidden": 128,
+    "latent": 16,
+    "batch": 64,
+    "max_epochs": 300,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "timesteps": 200,
+    "denoiser_hidden": 128,
+    "max_params": 500000,
+    "embedding": 16,
+    "fusion_hidden": 64
+  },
+  "baseline_epochs": 300,
+  "smoke": false,
+  "env": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "torch": "2.5.1+cu121",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "sdv": "1.38.3",
+    "synthcity": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  },
+  "args": {
+    "datasets": [
+      "D1"
+    ],
+    "models": [
+      "S1_autoencoder",
+      "S2_vae",
+      "S3_clinical_genetic_fusion",
+      "S4_latent_diffusion",
+      "S5_fusion_latent_diffusion",
+      "GaussianCopula",
+      "CTGAN",
+      "TVAE",
+      "TabDDPM"
+    ],
+    "repeats": null,
+    "folds": null,
+    "gen_seeds": null,
+    "device": "auto",
+    "smoke": false,
+    "dry_run": false
+  }
+}

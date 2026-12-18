@@ -1,0 +1,11 @@
+# RareGen-DMD v2 (Windows, NVIDIA RTX 3050). Install PyTorch FIRST with a CUDA build, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+numpy
+pandas
+scipy
+scikit-learn
+pyyaml
+openpyxl
+sdv            # GaussianCopula, CTGAN, TVAE baselines
+# synthcity    # TabDDPM baseline ('ddpm' plugin). It may pin older torch/pandas: install it in a SEPARATE virtual environment
+#              # and run only:  python scripts/10_run_experiment.py --models TabDDPM ..

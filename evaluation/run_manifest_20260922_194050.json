@@ -1,0 +1,59 @@
+{
+  "utc": "2026-09-22T14:10:49+00:00",
+  "protocol_version": "1.0",
+  "protocol_sha256": "cd56c64b372a1f67d10801bd64ca5b77e96e85514110dbf19bea1f71eef7d9f2",
+  "code_sha256": "0c3a62ed9f37247fb42d2bb2b2c1a779928e7d504eacf5d9b8ba7afc07f30054",
+  "device": "cpu",
+  "budget": {
+    "hidden": 128,
+    "latent": 16,
+    "batch": 64,
+    "max_epochs": 300,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "timesteps": 200,
+    "denoiser_hidden": 128,
+    "max_params": 500000,
+    "embedding": 16,
+    "fusion_hidden": 64
+  },
+  "baseline_epochs": 300,
+  "smoke": false,
+  "env": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.5",
+    "torch": "2.13.0+cpu",
+    "sklearn": "1.9.0",
+    "scipy": "1.18.0",
+    "sdv": null,
+    "synthcity": null,
+    "cuda_available": false,
+    "gpu": null
+  },
+  "args": {
+    "datasets": [
+      "D2",
+      "D3"
+    ],
+    "models": [
+      "S1_autoencoder",
+      "S2_vae",
+      "S3_clinical_genetic_fusion",
+      "S4_latent_diffusion",
+      "S5_fusion_latent_diffusion",
+      "GaussianCopula",
+      "CTGAN",
+      "TVAE",
+      "TabDDPM"
+    ],
+    "repeats": null,
+    "folds": null,
+    "gen_seeds": null,
+    "device": "auto",
+    "smoke": false,
+    "dry_run": false
+  }
+}

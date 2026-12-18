@@ -1,0 +1,358 @@
+{
+  "raw_manifest_files": 13,
+  "dryad_total": {
+    "rows": 969,
+    "columns": 22,
+    "id_columns_present": [],
+    "exact_duplicate_rows": 0,
+    "unique_full_vectors": 969,
+    "missingness_pct": {
+      "age_years": 0.0,
+      "exon": 0.0,
+      "mutation_type": 0.0,
+      "sbp": 2.9,
+      "dbp": 2.9,
+      "hr": 31.4,
+      "lvdd": 0.0,
+      "lvds": 0.0,
+      "fs": 0.0,
+      "lad": 0.0,
+      "ivst": 0.0,
+      "lvpwt": 0.0,
+      "aod": 0.0,
+      "ef": 1.5,
+      "peak_e": 7.2,
+      "peak_a": 7.4,
+      "e_a_ratio": 7.4,
+      "tmfdt": 7.5,
+      "ivc": 6.2,
+      "ck": 18.2,
+      "aldolase": 20.5,
+      "bnp": 19.6
+    },
+    "type_counts": {
+      "deletion": 573,
+      "nonsense": 163,
+      "small_indel": 124,
+      "duplication": 78,
+      "splice_site": 31
+    },
+    "exon_range": [
+      2,
+      75
+    ],
+    "n_distinct_exon": 53,
+    "age_range": [
+      4,
+      28
+    ],
+    "age_over_18": 121,
+    "complete_age_exon_type": 969,
+    "complete_age_exon_type_ck": 793,
+    "no_negative_values": true
+  },
+  "dryad_systolic": {
+    "rows": 162,
+    "event_counts": {
+      "0": 101,
+      "1": 61
+    },
+    "exact_duplicate_rows": 0
+  },
+  "dryad_dilation": {
+    "rows": 162,
+    "event_counts": {
+      "0": 153,
+      "1": 9
+    }
+  },
+  "dryad_drug": {
+    "rows": 162,
+    "steroid": {
+      "No": 109,
+      "Yes": 53
+    },
+    "acei": {
+      "Non": 100,
+      "Yes": 62
+    },
+    "b_blocker": {
+      "Non": 103,
+      "Yes": 59
+    }
+  },
+  "dryad_derived_relations": {
+    "fs_equals_(lvdd-lvds)/lvdd*100_within_0.6": 0.99,
+    "fs_median_abs_diff": 0.026,
+    "e_a_ratio_equals_peak_e/peak_a_within_0.02": 0.987,
+    "sbp_le_dbp_violations": 0,
+    "implication": "FS and E/A are (near-)deterministic functions of other columns: generate the measured columns and recompute them, or score consistency; do not treat as independent variables"
+  },
+  "isoform_flag_equals_exon_lt_k": {
+    "systolic": {
+      "derived_dp71_flag": 1.0,
+      "derived_dp116_flag": 1.0,
+      "derived_dp140_flag": 1.0,
+      "derived_dp260_flag": 1.0,
+      "derived_dp427_flag": 1.0
+    },
+    "dilation": {
+      "derived_dp71_flag": 1.0,
+      "derived_dp116_flag": 1.0,
+      "derived_dp140_flag": 1.0,
+      "derived_dp260_flag": 1.0,
+      "derived_dp427_flag": 1.0
+    },
+    "drug": {
+      "derived_dp71_flag": 1.0,
+      "derived_dp116_flag": 1.0,
+      "derived_dp140_flag": 1.0,
+      "derived_dp260_flag": 1.0,
+      "derived_dp427_flag": 1.0
+    }
+  },
+  "subset_content_overlap": {
+    "systolic": {
+      "rows": 162,
+      "content_identical_to_a_total_row": 160
+    },
+    "dilation": {
+      "rows": 162,
+      "content_identical_to_a_total_row": 162
+    },
+    "drug": {
+      "rows": 162,
+      "content_identical_to_a_total_row": 160
+    },
+    "systolic_and_dilation_share_total_rows": 109
+  },
+  "under2_legacy_cleaned": {
+    "PROVENANCE": "cleaned file inherited from v1 zip; RAW pediatric/Under-2 file NOT supplied -> collision handling cannot be verified",
+    "rows": 211,
+    "unique_record_id": 211,
+    "duplicate_flag_values": {
+      "0": 211
+    },
+    "identical_rows_excluding_ids": 0,
+    "missingness_pct": {
+      "mutation_consequence": 91.9,
+      "mutation_consequence_code": 91.9,
+      "steroid_therapy": 69.7,
+      "daily_oral_steroid": 69.7,
+      "age_started_steroids_years": 69.7,
+      "carrier_mother_label": 62.6,
+      "carrier_mother": 62.6,
+      "independent_walking_age_months": 16.1,
+      "ck_at_diagnosis_u_l": 9.0,
+      "mutation_class": 0.5,
+      "mutation_class_code": 0.5,
+      "age_at_diagnosis_months": 0.0
+    },
+    "mutation_class": {
+      "deletion": 171,
+      "point_mutation": 23,
+      "duplication": 16,
+      "NaN": 1
+    }
+  },
+  "e_geod_6011": {
+    "rows": 37,
+    "columns": [
+      "Samples",
+      "204252_at",
+      "211803_at",
+      "211804_s_at"
+    ],
+    "unique_sample_ids": 37,
+    "clinical_or_genetic_columns": [],
+    "usable_for_joint_generation": false,
+    "reason": "3 probe intensities per sample, no age/CK/mutation metadata supplied; no linkage to any patient table"
+  },
+  "clinvar": {
+    "raw_rows": 12032,
+    "raw_unique_variation_id": 12032,
+    "single_gene_dmd_rows": 11716,
+    "multi_gene_rows_excluded_from_reference": 316,
+    "rows_with_spdi": 10175,
+    "duplicate_spdi_among_rows_with_spdi": 0,
+    "rows_without_spdi": 1541,
+    "same_name_pairs": 3,
+    "same_name_rows": 6,
+    "same_name_pairs_with_classification_conflict": 1,
+    "compound_records": 2,
+    "no_content_key_rows": 109,
+    "generic_single_allele_rows": 109,
+    "generic_multiple_alleles_rows": 1,
+    "dedup_status_counts": {
+      "unique": 11599,
+      "no_content_key_kept": 109,
+      "same_name_pair_kept_flagged": 6,
+      "compound_record_kept_flagged": 2
+    },
+    "variant_type_counts": {
+      "single nucleotide variant": 8881,
+      "Deletion": 1536,
+      "Duplication": 811,
+      "copy number loss": 155,
+      "Microsatellite": 153,
+      "Insertion": 62,
+      "Indel": 56,
+      "copy number gain": 56,
+      "Inversion": 4,
+      "Haplotype": 2
+    },
+    "classification_group_counts": {
+      "vus": 3472,
+      "likely_benign": 3221,
+      "pathogenic": 2611,
+      "conflicting": 723,
+      "likely_pathogenic": 631,
+      "benign": 476,
+      "unclassified": 251,
+      "benign_likely_benign": 168,
+      "pathogenic_likely_pathogenic": 158,
+      "other_unclassified": 5
+    },
+    "consequence_missing_rows": 1510,
+    "name_format_counts": {
+      "transcript_hgvs": 10217,
+      "genomic_hgvs": 1143,
+      "cnv_array_string": 211,
+      "generic_no_content": 110,
+      "other": 35
+    },
+    "raw_vs_upstream_clean_all_cell_differences": "checked separately: 0 differences on the 24 raw columns",
+    "raw_read_note": "raw TSV data rows carry a trailing TAB (25 fields vs 24 header columns); pandas default silently shifts every column unless index_col=False"
+  },
+  "under2_raw": {
+    "file": "Duchenne muscular dystrophy under two years of age .xlsx",
+    "sheet": "Sayfa1",
+    "rows": 217,
+    "columns_raw": 15,
+    "unique_patient_no": 214,
+    "duplicated_patient_no_values": 3,
+    "colliding_ids": {
+      "12768": {
+        "rows": [
+          169,
+          170
+        ],
+        "same_birth_date": true,
+        "same_exam_date": true,
+        "differing_columns": [
+          "ck_u_l"
+        ],
+        "reading": "same birth date and exam date; differs only in listed columns -> possible duplicate entry (unresolved)"
+      },
+      "12850": {
+        "rows": [
+          176,
+          177
+        ],
+        "same_birth_date": false,
+        "same_exam_date": false,
+        "differing_columns": [
+          "age_dx_months",
+          "dx_method_code",
+          "ck_u_l",
+          "calf_hypertrophy_code"
+        ],
+        "reading": "different birth dates -> likely different children sharing a Patient No (unresolved)"
+      },
+      "13877": {
+        "rows": [
+          28,
+          29
+        ],
+        "same_birth_date": false,
+        "same_exam_date": false,
+        "differing_columns": [
+          "age_dx_months",
+          "dx_method_code",
+          "ck_u_l"
+        ],
+        "reading": "different birth dates -> likely different children sharing a Patient No (unresolved)"
+      }
+    },
+    "id_with_suffix": [
+      "13050-1"
+    ],
+    "fully_identical_rows_incl_id": 0,
+    "identical_rows_excluding_id": 0,
+    "missingness_pct": {
+      "age_dx_months": 0.0,
+      "dx_method_code": 0.0,
+      "ck_u_l": 8.8,
+      "calf_hypertrophy_code": 0.0,
+      "carrier_mother_code": 60.8,
+      "mutation_class_code": 0.5,
+      "nonsense_frameshift_code": 92.2,
+      "walking_age_months": 15.7,
+      "language_code": 0.0,
+      "daily_oral_steroid_code": 68.2,
+      "steroid_start_age_years": 68.2
+    },
+    "mutation_class_counts": {
+      "deletion": 173,
+      "point_mutation": 27,
+      "duplication": 16,
+      "NaN": 1
+    },
+    "consequence_only_for_point_mutation": true,
+    "age_dx_months_range": [
+      0,
+      23
+    ],
+    "age_dx_vs_exam_minus_birth_within_1.5_months": 0.364,
+    "v1_legacy_rows": 211,
+    "raw_rows_absent_from_v1_legacy": 6,
+    "v1_removed_source_rows": [
+      30,
+      31,
+      171,
+      172,
+      178,
+      179
+    ],
+    "v1_removed_equals_all_colliding_rows": true,
+    "v1_removed_mutation_class": {
+      "point_mutation": 4,
+      "deletion": 2
+    },
+    "steroid_note": "daily_oral_steroid is 1 or NaN only; NaN is ambiguous (no vs unknown) and is NOT recoded"
+  },
+  "dryad_provenance": {
+    "original_file": "Yamamoto+CIRCVG+database.xlsx (Dryad doi 10.5061/dryad.2m614, v20181117 per file name)",
+    "sheets": {
+      "total": {
+        "shape": [
+          969,
+          22
+        ],
+        "cell_identical_to_workbook_sheet": true
+      },
+      "systolic dysfunction": {
+        "shape": [
+          162,
+          28
+        ],
+        "cell_identical_to_workbook_sheet": true
+      },
+      "dilation": {
+        "shape": [
+          162,
+          28
+        ],
+        "cell_identical_to_workbook_sheet": true
+      },
+      "drug": {
+        "shape": [
+          162,
+          32
+        ],
+        "cell_identical_to_workbook_sheet": true
+      }
+    },
+    "patient_id_column_in_original": false
+  }
+}

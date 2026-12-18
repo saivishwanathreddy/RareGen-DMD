@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "seed": 20260920,
+  "cv": "RepeatedStratifiedKFold/RepeatedKFold 5x10",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "python": "3.12.3"
+ },
+ "tasks": [
+  {
+   "task": "systolic_event | G",
+   "target": "event",
+   "n": 162,
+   "features": [
+    "age_years",
+    "exon",
+    "mutation_type"
+   ],
+   "kind": "clf",
+   "n_pos": 61,
+   "n_neg": 101,
+   "models": {
+    "logreg": {
+     "metric": "roc_auc",
+     "mean": 0.6181,
+     "sd_over_folds": 0.0877,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 2.601,
+     "nb_p_one_sided": 0.00613
+    },
+    "rf": {
+     "metric": "roc_auc",
+     "mean": 0.738,
+     "sd_over_folds": 0.0734,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 6.263,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "systolic_event | GL",
+   "target": "event",
+   "n": 162,
+   "features": [
+    "age_years",
+    "exon",
+    "ck",
+    "aldolase",
+    "bnp",
+    "hr",
+    "sbp",
+    "dbp",
+    "mutation_type"
+   ],
+   "kind": "clf",
+   "n_pos": 61,
+   "n_neg": 101,
+   "models": {
+    "logreg": {
+     "metric": "roc_auc",
+     "mean": 0.7587,
+     "sd_over_folds": 0.0835,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 5.982,
+     "nb_p_one_sided": 0.0
+    },
+    "rf": {
+     "metric": "roc_auc",
+     "mean": 0.813,
+     "sd_over_folds": 0.0744,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 8.121,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "systolic_event | ALL (leakage check, do NOT use)",
+   "target": "event",
+   "n": 162,
+   "features": [
+    "age_years",
+    "exon",
+    "ck",
+    "aldolase",
+    "bnp",
+    "hr",
+    "sbp",
+    "dbp",
+    "lvdd",
+    "lvds",
+    "fs",
+    "lad",
+    "ivst",
+    "lvpwt",
+    "aod",
+    "ef",
+    "peak_e",
+    "peak_a",
+    "e_a_ratio",
+    "tmfdt",
+    "ivc",
+    "mutation_type"
+   ],
+   "kind": "clf",
+   "n_pos": 61,
+   "n_neg": 101,
+   "models": {
+    "logreg": {
+     "metric": "roc_auc",
+     "mean": 0.9949,
+     "sd_over_folds": 0.0079,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 120.59,
+     "nb_p_one_sided": 0.0
+    },
+    "rf": {
+     "metric": "roc_auc",
+     "mean": 0.9972,
+     "sd_over_folds": 0.005,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 192.679,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "dilation_event | GL",
+   "target": "event",
+   "n": 162,
+   "features": [
+    "age_years",
+    "exon",
+    "ck",
+    "aldolase",
+    "bnp",
+    "hr",
+    "sbp",
+    "dbp",
+    "mutation_type"
+   ],
+   "kind": "clf",
+   "n_pos": 9,
+   "n_neg": 153,
+   "status": "INFEASIBLE (fewer than 10 events in minority class)"
+  },
+  {
+   "task": "log_CK | G",
+   "target": "log_ck",
+   "n": 793,
+   "features": [
+    "age_years",
+    "exon",
+    "mutation_type"
+   ],
+   "kind": "reg",
+   "models": {
+    "ridge": {
+     "metric": "r2",
+     "mean": 0.527,
+     "sd_over_folds": 0.0853,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0087,
+     "nb_t": 12.506,
+     "nb_p_one_sided": 0.0
+    },
+    "rf": {
+     "metric": "r2",
+     "mean": 0.5604,
+     "sd_over_folds": 0.1019,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0087,
+     "nb_t": 11.106,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "EF | G",
+   "target": "ef",
+   "n": 954,
+   "features": [
+    "age_years",
+    "exon",
+    "mutation_type"
+   ],
+   "kind": "reg",
+   "models": {
+    "ridge": {
+     "metric": "r2",
+     "mean": 0.1554,
+     "sd_over_folds": 0.0456,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0075,
+     "nb_t": 6.998,
+     "nb_p_one_sided": 0.0
+    },
+    "rf": {
+     "metric": "r2",
+     "mean": 0.3294,
+     "sd_over_folds": 0.0712,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0075,
+     "nb_t": 9.402,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "EF | G + ck/bnp/aldolase (no echo dims)",
+   "target": "ef",
+   "n": 954,
+   "features": [
+    "age_years",
+    "exon",
+    "ck",
+    "bnp",
+    "aldolase",
+    "mutation_type"
+   ],
+   "kind": "reg",
+   "models": {
+    "ridge": {
+     "metric": "r2",
+     "mean": 0.254,
+     "sd_over_folds": 0.0621,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0075,
+     "nb_t": 8.173,
+     "nb_p_one_sided": 0.0
+    },
+    "rf": {
+     "metric": "r2",
+     "mean": 0.4343,
+     "sd_over_folds": 0.067,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0075,
+     "nb_t": 13.181,
+     "nb_p_one_sided": 0.0
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "Under2 walking_age | dx_age, ck, mutation_class",
+   "target": "walking_age_months",
+   "n": 183,
+   "features": [
+    "age_dx_months",
+    "ck_u_l",
+    "mutation_class"
+   ],
+   "kind": "reg",
+   "models": {
+    "ridge": {
+     "metric": "r2",
+     "mean": -0.0772,
+     "sd_over_folds": 0.072,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0316,
+     "nb_t": -1.644,
+     "nb_p_one_sided": 0.94672
+    },
+    "rf": {
+     "metric": "r2",
+     "mean": -0.1962,
+     "sd_over_folds": 0.1406,
+     "n_fold_scores": 50,
+     "baseline_mean": -0.0316,
+     "nb_t": -2.435,
+     "nb_p_one_sided": 0.99071
+    }
+   },
+   "best_model": "ridge",
+   "passes_prespecified_rule": false
+  },
+  {
+   "task": "Under2 language_abnormal | dx_age, ck, mutation_class",
+   "target": "language_abnormal",
+   "n": 217,
+   "features": [
+    "age_dx_months",
+    "ck_u_l",
+    "mutation_class"
+   ],
+   "kind": "clf",
+   "n_pos": 73,
+   "n_neg": 144,
+   "models": {
+    "logreg": {
+     "metric": "roc_auc",
+     "mean": 0.6165,
+     "sd_over_folds": 0.0897,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 2.507,
+     "nb_p_one_sided": 0.00777
+    },
+    "rf": {
+     "metric": "roc_auc",
+     "mean": 0.6456,
+     "sd_over_folds": 0.0743,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 3.779,
+     "nb_p_one_sided": 0.00021
+    }
+   },
+   "best_model": "rf",
+   "passes_prespecified_rule": true
+  },
+  {
+   "task": "Under2 calf_hypertrophy | dx_age, ck, mutation_class",
+   "target": "calf_hyp",
+   "n": 217,
+   "features": [
+    "age_dx_months",
+    "ck_u_l",
+    "mutation_class"
+   ],
+   "kind": "clf",
+   "n_pos": 141,
+   "n_neg": 76,
+   "models": {
+    "logreg": {
+     "metric": "roc_auc",
+     "mean": 0.6228,
+     "sd_over_folds": 0.0833,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 2.845,
+     "nb_p_one_sided": 0.00323
+    },
+    "rf": {
+     "metric": "roc_auc",
+     "mean": 0.5423,
+     "sd_over_folds": 0.0899,
+     "n_fold_scores": 50,
+     "baseline_mean": 0.5,
+     "nb_t": 0.908,
+     "nb_p_one_sided": 0.18428
+    }
+   },
+   "best_model": "logreg",
+   "passes_prespecified_rule": true
+  }
+ ]
+}

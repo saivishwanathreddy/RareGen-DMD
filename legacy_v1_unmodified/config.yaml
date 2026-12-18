@@ -1,0 +1,49 @@
+project:
+  name: "RareGen-DMD"
+  seed: 42
+  device: "auto"
+
+data:
+  dummy_dir: "data/dummy"
+  processed_dir: "data/processed"
+  raw_dir: "data/raw"
+  num_dummy_patients: 150
+  image_size: 32
+  image_channels: 1
+
+training:
+  batch_size: 8
+  learning_rate: 0.001
+  epochs_baseline: 200
+  epochs_vae: 200
+  epochs_diffusion: 300
+  epochs_multimodal: 200
+  kl_beta: 0.5
+
+model:
+  baseline_hidden_dim: 8
+  baseline_latent_dim: 3
+  vae_hidden_dim: 16
+  vae_latent_dim: 4
+  clinical_hidden_dim: 16
+  clinical_embedding_dim: 8
+  genetic_hidden_dim: 16
+  genetic_embedding_dim: 8
+  image_conv1_channels: 8
+  image_conv2_channels: 16
+  image_embedding_dim: 8
+  fusion_hidden_dim: 16
+  fusion_latent_dim: 8
+
+diffusion:
+  timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.1
+  time_embedding_dim: 16
+  hidden_dim: 32
+
+generation:
+  num_synthetic_patients: 10
+
+evaluation:
+  nearest_neighbor_k: 1

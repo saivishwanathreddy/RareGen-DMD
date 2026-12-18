@@ -1,0 +1,151 @@
+patient_id,mutation_type,mutation_category,exon_information_placeholder
+P0001,Nonsense Mutation (Premature Stop),Nonsense Mutation,60
+P0002,Nonsense Mutation (Premature Stop),Nonsense Mutation,65
+P0003,Point Mutation (Missense),Point Mutation,45
+P0004,Exon 8 Deletion,Deletion,74
+P0005,Exon 50 Deletion,Deletion,24
+P0006,Nonsense Mutation (Premature Stop),Nonsense Mutation,16
+P0007,Exon 50 Deletion,Deletion,65
+P0008,Exon 44 Deletion,Deletion,56
+P0009,Exon 53 Deletion,Deletion,45
+P0010,Exon 8 Deletion,Deletion,21
+P0011,Exon 44 Deletion,Deletion,45
+P0012,Point Mutation (Missense),Point Mutation,12
+P0013,Nonsense Mutation (Premature Stop),Nonsense Mutation,27
+P0014,Exon 50 Deletion,Deletion,47
+P0015,Exon 44 Deletion,Deletion,69
+P0016,Exon 50 Deletion,Deletion,48
+P0017,Exon 51 Deletion,Deletion,74
+P0018,Point Mutation (Missense),Point Mutation,47
+P0019,Exon 44 Deletion,Deletion,69
+P0020,Exon 44 Deletion,Deletion,9
+P0021,Exon 51 Deletion,Deletion,46
+P0022,Exon 53 Deletion,Deletion,73
+P0023,Nonsense Mutation (Premature Stop),Nonsense Mutation,18
+P0024,Duplication Exon 2,Duplication,48
+P0025,Nonsense Mutation (Premature Stop),Nonsense Mutation,51
+P0026,Duplication Exon 2,Duplication,53
+P0027,Point Mutation (Missense),Point Mutation,1
+P0028,Exon 53 Deletion,Deletion,53
+P0029,Nonsense Mutation (Premature Stop),Nonsense Mutation,50
+P0030,Duplication Exon 3-7,Duplication,61
+P0031,Nonsense Mutation (Premature Stop),Nonsense Mutation,52
+P0032,Exon 8 Deletion,Deletion,30
+P0033,Nonsense Mutation (Premature Stop),Nonsense Mutation,52
+P0034,Nonsense Mutation (Premature Stop),Nonsense Mutation,45
+P0035,Exon 50 Deletion,Deletion,4
+P0036,Nonsense Mutation (Premature Stop),Nonsense Mutation,49
+P0037,Exon 51 Deletion,Deletion,72
+P0038,Nonsense Mutation (Premature Stop),Nonsense Mutation,8
+P0039,Duplication Exon 2,Duplication,36
+P0040,Duplication Exon 2,Duplication,48
+P0041,Exon 50 Deletion,Deletion,76
+P0042,Nonsense Mutation (Premature Stop),Nonsense Mutation,63
+P0043,Duplication Exon 3-7,Duplication,50
+P0044,Duplication Exon 3-7,Duplication,79
+P0045,Duplication Exon 3-7,Duplication,34
+P0046,Nonsense Mutation (Premature Stop),Nonsense Mutation,49
+P0047,Point Mutation (Missense),Point Mutation,51
+P0048,Exon 8 Deletion,Deletion,39
+P0049,Duplication Exon 2,Duplication,50
+P0050,Exon 8 Deletion,Deletion,3
+P0051,Exon 50 Deletion,Deletion,49
+P0052,Nonsense Mutation (Premature Stop),Nonsense Mutation,53
+P0053,Exon 8 Deletion,Deletion,51
+P0054,Duplication Exon 3-7,Duplication,52
+P0055,Point Mutation (Missense),Point Mutation,32
+P0056,Point Mutation (Missense),Point Mutation,45
+P0057,Duplication Exon 2,Duplication,3
+P0058,Exon 53 Deletion,Deletion,64
+P0059,Point Mutation (Missense),Point Mutation,31
+P0060,Exon 8 Deletion,Deletion,45
+P0061,Exon 51 Deletion,Deletion,43
+P0062,Duplication Exon 2,Duplication,39
+P0063,Duplication Exon 3-7,Duplication,53
+P0064,Nonsense Mutation (Premature Stop),Nonsense Mutation,49
+P0065,Exon 44 Deletion,Deletion,46
+P0066,Exon 51 Deletion,Deletion,50
+P0067,Point Mutation (Missense),Point Mutation,62
+P0068,Exon 44 Deletion,Deletion,74
+P0069,Exon 8 Deletion,Deletion,52
+P0070,Exon 50 Deletion,Deletion,46
+P0071,Nonsense Mutation (Premature Stop),Nonsense Mutation,21
+P0072,Duplication Exon 3-7,Duplication,24
+P0073,Duplication Exon 2,Duplication,52
+P0074,Exon 51 Deletion,Deletion,46
+P0075,Exon 51 Deletion,Deletion,59
+P0076,Point Mutation (Missense),Point Mutation,44
+P0077,Duplication Exon 3-7,Duplication,8
+P0078,Exon 8 Deletion,Deletion,77
+P0079,Exon 44 Deletion,Deletion,38
+P0080,Exon 50 Deletion,Deletion,63
+P0081,Exon 50 Deletion,Deletion,17
+P0082,Nonsense Mutation (Premature Stop),Nonsense Mutation,70
+P0083,Duplication Exon 2,Duplication,48
+P0084,Nonsense Mutation (Premature Stop),Nonsense Mutation,54
+P0085,Nonsense Mutation (Premature Stop),Nonsense Mutation,21
+P0086,Exon 8 Deletion,Deletion,50
+P0087,Nonsense Mutation (Premature Stop),Nonsense Mutation,50
+P0088,Exon 51 Deletion,Deletion,47
+P0089,Exon 51 Deletion,Deletion,76
+P0090,Duplication Exon 3-7,Duplication,64
+P0091,Exon 53 Deletion,Deletion,53
+P0092,Exon 44 Deletion,Deletion,32
+P0093,Nonsense Mutation (Premature Stop),Nonsense Mutation,46
+P0094,Nonsense Mutation (Premature Stop),Nonsense Mutation,47
+P0095,Nonsense Mutation (Premature Stop),Nonsense Mutation,47
+P0096,Nonsense Mutation (Premature Stop),Nonsense Mutation,53
+P0097,Duplication Exon 2,Duplication,35
+P0098,Exon 45 Deletion,Deletion,39
+P0099,Nonsense Mutation (Premature Stop),Nonsense Mutation,32
+P0100,Exon 44 Deletion,Deletion,45
+P0101,Duplication Exon 2,Duplication,46
+P0102,Exon 53 Deletion,Deletion,79
+P0103,Exon 50 Deletion,Deletion,4
+P0104,Exon 8 Deletion,Deletion,52
+P0105,Duplication Exon 2,Duplication,63
+P0106,Exon 8 Deletion,Deletion,7
+P0107,Exon 8 Deletion,Deletion,70
+P0108,Duplication Exon 2,Duplication,61
+P0109,Nonsense Mutation (Premature Stop),Nonsense Mutation,45
+P0110,Nonsense Mutation (Premature Stop),Nonsense Mutation,46
+P0111,Nonsense Mutation (Premature Stop),Nonsense Mutation,5
+P0112,Exon 51 Deletion,Deletion,60
+P0113,Exon 51 Deletion,Deletion,4
+P0114,Duplication Exon 2,Duplication,47
+P0115,Nonsense Mutation (Premature Stop),Nonsense Mutation,18
+P0116,Nonsense Mutation (Premature Stop),Nonsense Mutation,29
+P0117,Point Mutation (Missense),Point Mutation,49
+P0118,Nonsense Mutation (Premature Stop),Nonsense Mutation,47
+P0119,Exon 8 Deletion,Deletion,52
+P0120,Exon 50 Deletion,Deletion,6
+P0121,Exon 8 Deletion,Deletion,48
+P0122,Exon 45 Deletion,Deletion,52
+P0123,Exon 45 Deletion,Deletion,56
+P0124,Nonsense Mutation (Premature Stop),Nonsense Mutation,46
+P0125,Nonsense Mutation (Premature Stop),Nonsense Mutation,46
+P0126,Exon 8 Deletion,Deletion,65
+P0127,Point Mutation (Missense),Point Mutation,10
+P0128,Exon 45 Deletion,Deletion,57
+P0129,Exon 44 Deletion,Deletion,53
+P0130,Nonsense Mutation (Premature Stop),Nonsense Mutation,46
+P0131,Point Mutation (Missense),Point Mutation,55
+P0132,Nonsense Mutation (Premature Stop),Nonsense Mutation,53
+P0133,Nonsense Mutation (Premature Stop),Nonsense Mutation,51
+P0134,Duplication Exon 2,Duplication,23
+P0135,Duplication Exon 2,Duplication,32
+P0136,Exon 50 Deletion,Deletion,18
+P0137,Point Mutation (Missense),Point Mutation,44
+P0138,Exon 44 Deletion,Deletion,50
+P0139,Nonsense Mutation (Premature Stop),Nonsense Mutation,52
+P0140,Exon 45 Deletion,Deletion,30
+P0141,Exon 44 Deletion,Deletion,71
+P0142,Duplication Exon 2,Duplication,58
+P0143,Exon 51 Deletion,Deletion,49
+P0144,Nonsense Mutation (Premature Stop),Nonsense Mutation,48
+P0145,Nonsense Mutation (Premature Stop),Nonsense Mutation,47
+P0146,Exon 8 Deletion,Deletion,51
+P0147,Nonsense Mutation (Premature Stop),Nonsense Mutation,32
+P0148,Duplication Exon 3-7,Duplication,60
+P0149,Exon 44 Deletion,Deletion,46
+P0150,Exon 51 Deletion,Deletion,46
